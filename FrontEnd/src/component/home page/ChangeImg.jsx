@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { UserPageContext } from "./UserPage";
+
 import { uploadImage } from "../../utils/uploadImage";
 
 const ChangeImg = () => {

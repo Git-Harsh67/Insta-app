@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { UserPageContext } from "./UserPage";
+
 import { editProfile } from "../../api/user";
 import ChangeImg from "./ChangeImg";
 

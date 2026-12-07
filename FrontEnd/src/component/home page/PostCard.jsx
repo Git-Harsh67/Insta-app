@@ -3,7 +3,6 @@ import ChangePost from "./PostDeleteCard";
 import PostMenu from "./PostMenuCard";
 import { addComment } from "../../api/post";
 import { useState } from "react";
-import { UserPageContext } from "./UserPage";
 
 const PostCard = ({
   setShowPostCard,
