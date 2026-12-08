@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { delPost, myPost } from "../../api/post";
+import { delPost, myPost } from "../../../api/post";
 
 const ChangePost = ({
   setShowChangePostCard,

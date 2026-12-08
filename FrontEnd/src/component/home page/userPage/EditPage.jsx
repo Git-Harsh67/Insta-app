@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 
-import { editProfile } from "../../api/user";
+import { editProfile } from "../../../api/user";
 import ChangeImg from "./ChangeImg";
 
 const EditPage = () => {

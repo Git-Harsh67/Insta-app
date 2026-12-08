@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import ChangePost from "./PostDeleteCard";
+import ChangePost from "../userPage/PostDeleteCard";
 import PostMenu from "./PostMenuCard";
-import { addComment } from "../../api/post";
+import { addComment } from "../../../api/post";
 import { useState } from "react";
 
 const PostCard = ({

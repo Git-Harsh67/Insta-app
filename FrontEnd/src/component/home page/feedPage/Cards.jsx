@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { addComment, like, unlike } from "../../api/post";
-import { follow, unFollow } from "../../api/user";
+import { addComment, like, unlike } from "../../../api/post";
+import { follow, unFollow } from "../../../api/user";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import PostCard from "./PostCard";
 

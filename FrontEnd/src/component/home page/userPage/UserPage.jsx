@@ -1,6 +1,6 @@
 import { useState } from "react";
 import EditPage from "./EditPage";
-import { userProfile } from "../../api/user";
+import { userProfile } from "../../../api/user";
 import PostCard from "./PostCard";
 import { useQuery } from "@tanstack/react-query";
 

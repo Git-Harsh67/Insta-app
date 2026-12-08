@@ -1,6 +1,6 @@
-import { feedPosts } from "../../api/post";
-import { userProfile } from "../../api/user";
-import Cards from "./Cards";
+import { feedPosts } from "../../../api/post";
+import { userProfile } from "../../../api/user";
+import Cards from "../Cards";
 import { useQuery } from "@tanstack/react-query";
 
 const Home = () => {
