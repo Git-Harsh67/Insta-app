@@ -1,9 +1,7 @@
-import { useContext } from "react";
-
 import { uploadImage } from "../../../utils/uploadImage";
 
 const ChangeImg = () => {
-  const { setShowChangeImgCard, setUserImg } = useContext(UserPageContext);
+
   return (
     <div className="fixed inset-0 z-50 bg-gray-900/70 ">
       <div className="flex flex-col items-center justify-center h-screen">

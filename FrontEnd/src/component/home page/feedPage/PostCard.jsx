@@ -1,12 +1,10 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import ChangePost from "../userPage/PostDeleteCard";
 import PostMenu from "./PostMenuCard";
 import { addComment } from "../../../api/post";
 import { useState } from "react";
 
 const PostCard = ({
   setShowPostCard,
-  showChangePostCard,
   setShowChangePostCard,
   showPostMenuCard,
   setShowPostMenuCard,
@@ -180,13 +178,6 @@ const PostCard = ({
         </div>
       </div>
 
-      {showChangePostCard === true && (
-        <ChangePost
-          setShowChangePostCard={setShowChangePostCard}
-          selectedPostData={selectedPostData}
-          setShowPostCard={setShowPostCard}
-        />
-      )}
       {showPostMenuCard === true && (
         <PostMenu
           setShowPostMenuCard={setShowPostMenuCard}

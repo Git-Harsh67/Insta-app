@@ -1,11 +1,9 @@
-import { useContext, useState } from "react";
+import { useState } from "react";
 
 import { editProfile } from "../../../api/user";
 import ChangeImg from "./ChangeImg";
 
 const EditPage = () => {
-  const { setShowEditPage, setShowChangeImgCard, showChangeImgCard, detail } =
-    useContext(UserPageContext);
 
   const [editUserName, setEditUserName] = useState(detail?.user?.userName);
   const [editUserImg, setEditUserImg] = useState(detail?.user?.pic);

@@ -1,6 +1,6 @@
-import Nav from "./Nav";
-import Home from "./Home";
-import UserPage from "./UserPage";
+import Nav from "./Nav"
+import Home from "./feedPage/Home";
+import UserPage from "./userPage/UserPage";
 import { useState } from "react";
 import Post from "./AddPost";
 
