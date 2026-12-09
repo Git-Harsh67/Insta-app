@@ -1,16 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import PostMenu from "./PostMenuCard";
 import { addComment } from "../../../api/post";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { showCardsContexts } from "./Cards";
 
-const PostCard = ({
+const PostCard = () => {
+
+  const{
   setShowPostCard,
-  setShowChangePostCard,
   showPostMenuCard,
   setShowPostMenuCard,
   selectedPostData,
-  detail,
-}) => {
+} = useContext(showCardsContexts)
+
   const [comment, setComment] = useState("");
   const queryClient = useQueryClient();
 
@@ -183,7 +185,6 @@ const PostCard = ({
           setShowPostMenuCard={setShowPostMenuCard}
           setShowPostCard={setShowPostCard}
           selectedPostData={selectedPostData}
-          user={detail?.user}
         />
       )}
     </div>

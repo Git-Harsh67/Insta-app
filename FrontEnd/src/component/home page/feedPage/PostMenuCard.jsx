@@ -1,11 +1,12 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useContext } from "react";
+import { showCardsContexts } from "./Cards";
+import { userDataContext } from "./Home";
 
-const PostMenu = ({
-  setShowPostMenuCard,
-  setShowPostCard,
-  postDetail,
-  user,
-}) => {
+const PostMenu = () => {
+  const { setShowPostMenuCard, setShowPostCard, selectedPostData } = useContext(showCardsContexts)
+  const { personal } = useContext(userDataContext)
+
   const queryClient = useQueryClient();
 
   const handleFollow = useMutation({
@@ -57,24 +58,24 @@ const PostMenu = ({
       <div className="flex flex-col items-center justify-center h-screen">
         <div>
           <div>
-            {user?.following?.includes(postDetail?.postedBy?._id) === true && (
+            {personal?.following?.includes(selectedPostData?.postedBy?._id) === true && (
               <button
                 onClick={() => {
                   setShowPostMenuCard(false);
                   setShowPostCard(false);
-                  handleUnFollow.mutate(postDetail?.postedBy?._id);
+                  handleUnFollow.mutate(selectedPostData?.postedBy?._id);
                 }}
                 className="border border-b-0 border-gray-600 bg-gray-950 text-red-500 w-[28vw] text-center py-3 text-lg hover:bg-gray-900"
               >
                 Unfollow
               </button>
             )}
-            {user?.following?.includes(postDetail?.postedBy?._id) === false && (
+            {personal?.following?.includes(selectedPostData?.postedBy?._id) === false && (
               <button
                 onClick={() => {
                   setShowPostMenuCard(false);
                   setShowPostCard(false);
-                  handleFollow.mutate(postDetail?.postedBy?._id);
+                  handleFollow.mutate(selectedPostData?.postedBy?._id);
                 }}
                 className="border border-b-0 border-gray-600 bg-gray-950 text-red-500 w-[28vw] text-center py-3 text-lg hover:bg-gray-900"
               >

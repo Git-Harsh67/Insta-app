@@ -1,9 +1,13 @@
+import { createContext, useContext } from "react";
 import { feedPosts } from "../../../api/post";
 import { userProfile } from "../../../api/user";
 import Cards from "./Cards";
 import { useQuery } from "@tanstack/react-query";
+ 
+export const userDataContext = createContext();
 
 const Home = () => {
+
   const queryPost = useQuery({
     queryKey: ["posts"],
     queryFn() {
@@ -17,8 +21,8 @@ const Home = () => {
     },
   });
 
-  const user = userPro.data?.user || [];
-  const posts = queryPost?.data || [];
+  const personal = userPro.data?.user || [];
+  const post = queryPost?.data || [];
 
   return (
     <>
@@ -29,23 +33,24 @@ const Home = () => {
           </div>
         </div>
       )}
-      {queryPost.isSuccess && (
-        <div
-          className={`flex flex-col items-center ml-[25vw] ${posts.length === 1 && "h-screen"}`}
-        >
-          {posts?.length === 0 && (
-            <div className="flex justify-center h-screen items-center font-bold text-white text-4xl text-center ml-[20vw]">
-              <p>There are no posts yet</p>
-              <p>There are no posts yet</p>
-            </div>
-          )}
 
-          {posts?.map(
-            (e) => (
-              <Cards key={e._id} selectedPostData={e} user={user} />
-            )
-          )}
-        </div>
+      {queryPost.isSuccess && (
+        <userDataContext.Provider value={personal}>
+          <div
+            className={`flex flex-col items-center ml-[25vw] ${post.length === 1 && "h-screen"}`}
+          >
+            {post?.length === 0 && (
+              <div className="flex justify-center h-screen items-center font-bold text-white text-4xl text-center ml-[20vw]">
+                <p>There are no posts yet</p>
+                <p>There are no posts yet</p>
+              </div>
+            )}
+
+            {post?.map((e) => (
+              <Cards key={e._id} selectedPostData={e} />
+            ))}
+          </div>
+        </userDataContext.Provider>
       )}
     </>
   );
