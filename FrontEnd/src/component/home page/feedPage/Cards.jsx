@@ -8,7 +8,8 @@ import { userDataContext } from "./Home";
 export const showCardsContexts = createContext()
 
 const Cards = ({ selectedPostData }) => {
-  const { personal } = useContext(userDataContext);
+
+  const personal = useContext(userDataContext);
 
   const [showPostCard, setShowPostCard] = useState(false);
   const [showPostMenuCard, setShowPostMenuCard] = useState(false);
@@ -162,8 +163,7 @@ const Cards = ({ selectedPostData }) => {
         <div className="flex gap-x-4 ml-4 my-2">
           {/* like */}
           <div className="flex items-center gap-x-3">
-            {console.log("selected" + selectedPostData)}
-            {console.log("user" + personal)}
+            
             {selectedPostData?.likes?.includes(personal?._id) === true ? (
               <button
                 onClick={() => {

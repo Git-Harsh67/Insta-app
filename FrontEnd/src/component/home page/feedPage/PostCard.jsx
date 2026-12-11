@@ -3,15 +3,18 @@ import PostMenu from "./PostMenuCard";
 import { addComment } from "../../../api/post";
 import { useContext, useState } from "react";
 import { showCardsContexts } from "./Cards";
+import { userDataContext } from "./Home";
 
 const PostCard = () => {
 
-  const{
-  setShowPostCard,
-  showPostMenuCard,
-  setShowPostMenuCard,
-  selectedPostData,
-} = useContext(showCardsContexts)
+  const personal = useContext(userDataContext)
+
+  const {
+    setShowPostCard,
+    showPostMenuCard,
+    setShowPostMenuCard,
+    selectedPostData,
+  } = useContext(showCardsContexts);
 
   const [comment, setComment] = useState("");
   const queryClient = useQueryClient();
@@ -148,7 +151,8 @@ const PostCard = () => {
           </div>
 
           {/* add comment form */}
-          {/* {selectedPostData?.postedBy?._id !== user._id && ( */}
+          {console.log(personal)}
+          {selectedPostData?.postedBy?._id !== personal?._id && (
           <div>
             <form
               onSubmit={(e) => {
@@ -176,7 +180,7 @@ const PostCard = () => {
               </button>
             </form>
           </div>
-          {/* )} */}
+           )} 
         </div>
       </div>
 
