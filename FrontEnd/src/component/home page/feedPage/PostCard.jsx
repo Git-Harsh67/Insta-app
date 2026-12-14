@@ -28,8 +28,8 @@ const PostCard = () => {
       const optimisticData = {
         id: Math.random(),
         text: comment,
-        pic: user?.pic,
-        userName: user?.userName,
+        pic: personal?.pic,
+        userName: personal?.userName,
       };
       queryClient.setQueryData(["posts"], (oldPost) => {
         return oldPost.map((post) => {
@@ -46,6 +46,7 @@ const PostCard = () => {
       setComment("");
     },
     onError(error) {
+      console.log(error)
       return error.message;
     },
   });
@@ -134,12 +135,13 @@ const PostCard = () => {
                 <div className="flex items-center">
                   <img
                     className="w-10 h-10 border-none rounded-full object-contain bg-gray-950"
-                    src={detail?.user?.pic}
+                    src={selectedPostData?.pic}
                   />
+                  {console.log(selectedPostData)}
                   <div className="w-[33vw]">
                     <p className="font-semibold text-sm pl-4 ">
                       {/* {user?.userName} */}
-                      {detail?.user?.userName}
+                      {selectedPostData?.user?.userName}
                       <span className="font-normal text-md pl-3">
                         {com?.text}
                       </span>
@@ -151,7 +153,7 @@ const PostCard = () => {
           </div>
 
           {/* add comment form */}
-          {console.log(personal)}
+
           {selectedPostData?.postedBy?._id !== personal?._id && (
           <div>
             <form
