@@ -30,14 +30,16 @@ const PostCard = () => {
         pic: personal?.pic,
         userName: personal?.userName,
       };
+
       queryClient.setQueryData(["posts"], (oldPost) => {
         return oldPost.map((post) => {
-          if (post._id === selectedPostData._id) {
+          if (post?._id === selectedPostData?._id) {
             return {
               ...post,
               comment: [...post.comment, optimisticData],
             };
           }
+          return post;
         });
       });
     },
@@ -45,7 +47,6 @@ const PostCard = () => {
       setComment("");
     },
     onError(error) {
-      console.log(error);
       return error.message;
     },
   });
@@ -61,6 +62,7 @@ const PostCard = () => {
       >
         <img className=" w-[2vw] " src="./close.png" alt="X_logo" />
       </button>
+
       {/* full card */}
       <div className="flex bg-gray-900 ">
         {/* post img */}
@@ -90,14 +92,12 @@ const PostCard = () => {
                   </div>
                 </div>
 
+                {/* post menuCard */}
+
                 <div>
                   <img
                     onClick={() => {
-                      if (setShowChangePostCard) {
-                        setShowChangePostCard(true);
-                      } else {
-                        setShowPostMenuCard(true);
-                      }
+                      setShowPostMenuCard(true);
                     }}
                     className="w-[1vw]"
                     src="./menu.png"
@@ -140,7 +140,7 @@ const PostCard = () => {
                   <div className="w-[33vw]">
                     <p className="font-semibold text-sm pl-4 ">
                       {/* {user?.userName} */}
-                      {selectedPostData?.user?.userName}
+                      {selectedPostData?.userName}
                       <span className="font-normal text-md pl-3">
                         {com?.text}
                       </span>

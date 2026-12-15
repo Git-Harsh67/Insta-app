@@ -153,20 +153,21 @@ exports.comment = async (req, res) => {
     try {
         const PostID = req.params.id
         const userPost = await Post.findById(PostID)
+
         if (userPost) {
             const addComment = await Post.findByIdAndUpdate(PostID,
                 {
                     $push: {
                         comment: {
                             text: req.body.text,
-                            postedBy: req.user.populate("userName pic _id")
+                            postedBy: req.user
                         },
                     }
                 },
                 {
                     returnDocument: 'after'
                 }
-            )
+            ).populate("comment.postedBy","userName pic _id")
 
             return res.status(200).json({
                 msg: "comment added",

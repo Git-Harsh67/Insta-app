@@ -40,7 +40,7 @@ export const delPost = async (postId) => {
 }
 
 export const like = async (postId) => {
-    const res = await axios.put(`${baseURL}/likePost/${postId}`,{}, {
+    const res = await axios.put(`${baseURL}/likePost/${postId}`, {}, {
         headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`
         }
@@ -49,7 +49,7 @@ export const like = async (postId) => {
 }
 
 export const unlike = async (postId) => {
-    const res = await axios.put(`${baseURL}/unLikePost/${postId}`,{}, {
+    const res = await axios.put(`${baseURL}/unLikePost/${postId}`, {}, {
         headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`
         }
@@ -59,21 +59,21 @@ export const unlike = async (postId) => {
 
 export const addComment = async (postId, text) => {
     try {
-            const res = await axios.put(`${baseURL}/comment/${postId}`, {text}, {
-        headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`
-        }
-    })
-    return res.data
+        const res = await axios.put(`${baseURL}/comment/${postId}`, text, {
+            headers: {
+                Authorization: `Bearer ${localStorage.getItem("token")}`
+            }
+        })
+        return res.data
     } catch (error) {
-        console.error("Failed to add comment:", error.response?.data || error.message)
+        console.log("Failed to add comment:" + error.message)
         throw error
     }
 
 }
 
 export const delComment = async (postId) => {
-    const res = await axios.put(`${baseURL}/delComment/${postId}`,{}, {
+    const res = await axios.put(`${baseURL}/delComment/${postId}`, {}, {
         headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`
         }
