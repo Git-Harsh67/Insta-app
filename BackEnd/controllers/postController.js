@@ -1,11 +1,11 @@
 const Post = require("../models/post")
-const user = require("../models/user")
 const User = require("../models/user")
 
 exports.createPost = async (req, res) => {
     try {
-        const user = await User.findById(req.user).select("-password")
-        const { description, postedBy, photo } = req.body
+        // const user = await User.findById(req.user).select("-password")
+        // const { description, postedBy, photo } = req.body
+        const { description, photo } = req.body
 
         if (!photo || !description) {
             return res.status(422).json({
@@ -32,7 +32,7 @@ exports.createPost = async (req, res) => {
 
 exports.feedPosts = async (req, res) => {
     try {
-        const feedPosts = await Post.find({ postedBy: { $ne: req.user } }).populate("postedBy", "name _id userName pic")
+        const feedPosts = await Post.find({ postedBy: { $ne: req.user } }).populate ("postedBy", "name _id userName pic")
 
         return res.status(200).json({
             msg: "=Successfully fetch all post",
@@ -159,7 +159,7 @@ exports.comment = async (req, res) => {
                     $push: {
                         comment: {
                             text: req.body.text,
-                            postedBy: req.user
+                            postedBy: req.user.populate("userName pic _id")
                         },
                     }
                 },

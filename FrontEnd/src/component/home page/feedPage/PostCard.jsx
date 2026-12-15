@@ -6,8 +6,7 @@ import { showCardsContexts } from "./Cards";
 import { userDataContext } from "./Home";
 
 const PostCard = () => {
-
-  const personal = useContext(userDataContext)
+  const personal = useContext(userDataContext);
 
   const {
     setShowPostCard,
@@ -46,7 +45,7 @@ const PostCard = () => {
       setComment("");
     },
     onError(error) {
-      console.log(error)
+      console.log(error);
       return error.message;
     },
   });
@@ -137,7 +136,7 @@ const PostCard = () => {
                     className="w-10 h-10 border-none rounded-full object-contain bg-gray-950"
                     src={selectedPostData?.pic}
                   />
-                  {console.log(selectedPostData)}
+
                   <div className="w-[33vw]">
                     <p className="font-semibold text-sm pl-4 ">
                       {/* {user?.userName} */}
@@ -155,34 +154,34 @@ const PostCard = () => {
           {/* add comment form */}
 
           {selectedPostData?.postedBy?._id !== personal?._id && (
-          <div>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                AddComment.mutate({
-                  id: selectedPostData?._id,
-                  text: comment,
-                });
-              }}
-            >
-              <input
-                value={comment}
-                onChange={(e) => {
-                  setComment(e.target.value);
+            <div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  AddComment.mutate({
+                    id: selectedPostData?._id,
+                    text: comment,
+                  });
                 }}
-                className="px-3 py-3 outline-none border-t border-gray-500 text-white w-[35vw]"
-                type="text"
-                placeholder="Add a comment"
-              />
-              <button
-                type="submit"
-                className="px-3 py-3 text-gray-500 border-t border-gray-500 w-[5vw] font-semibold"
               >
-                Post
-              </button>
-            </form>
-          </div>
-           )} 
+                <input
+                  value={comment}
+                  onChange={(e) => {
+                    setComment(e.target.value);
+                  }}
+                  className="px-3 py-3 outline-none border-t border-gray-500 text-white w-[35vw]"
+                  type="text"
+                  placeholder="Add a comment"
+                />
+                <button
+                  type="submit"
+                  className="px-3 py-3 text-gray-500 border-t border-gray-500 w-[5vw] font-semibold"
+                >
+                  Post
+                </button>
+              </form>
+            </div>
+          )}
         </div>
       </div>
 
