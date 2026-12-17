@@ -61,7 +61,7 @@ export const addComment = async (postId, text) => {
     try {
         const res = await axios.put(`${baseURL}/comment/${postId}`, text, {
             headers: {
-                Authorization: `Bearer ${localStorage.getItem("token")}`
+                // Authorization: `Bearer ${localStorage.getItem("token")}`
             }
         })
         return res.data
