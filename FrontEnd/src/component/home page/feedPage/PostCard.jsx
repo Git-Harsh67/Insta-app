@@ -128,8 +128,8 @@ const PostCard = () => {
             {/* others comments */}
             {selectedPostData?.comment.map((com) => (
               <div
-                key={com?._id}
-                className="flex items-center py-2 px-3 outline-none text-white "
+              key={com?._id}
+              className="flex items-center py-2 px-3 outline-none text-white "
               >
                 <div className="flex items-center">
                   <img
